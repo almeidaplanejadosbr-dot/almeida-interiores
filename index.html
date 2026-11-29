@@ -11,8 +11,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
 })(window,document,'script','dataLayer','GTM-KT5MBQVM');</script>
 <!-- End Google Tag Manager -->
-<title>Móveis Planejados em SP | Studios e Apartamentos | Almeida Interiores</title>
-<meta name="description" content="Projeto, marcenaria planejada e execução completa para studios, apartamentos e ambientes em São Paulo e região metropolitana. Do projeto 3D e render à entrega. Solicite seu orçamento.">
+<title>Studios e Apartamentos Planejados em SP | Almeida Interiores</title>
+<meta name="description" content="Marcenaria planejada para studios e apartamentos em São Paulo e região: projeto 3D, fabricação e instalação com garantia. Solicite seu orçamento.">
 <meta name="theme-color" content="#2A1508">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-192.png">
@@ -48,7 +48,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       "@type": "WebPage",
       "@id": "https://www.almeidainteriores.com.br/#pagina",
       "url": "https://www.almeidainteriores.com.br/",
-      "name": "Móveis Planejados em SP | Studios e Apartamentos | Almeida Interiores",
+      "name": "Studios e Apartamentos Planejados em SP | Almeida Interiores",
       "inLanguage": "pt-BR",
       "isPartOf": {
         "@id": "https://www.almeidainteriores.com.br/#website"
@@ -72,7 +72,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       "logo": "https://www.almeidainteriores.com.br/assets/logo-almeida.png",
       "image": "https://www.almeidainteriores.com.br/assets/og-almeida.jpg",
       "telephone": "+55 11 91150-1690",
-      "email": "almeidaplanejadosbr@gmail.com",
+      "email": "contato@almeidainteriores.com.br",
       "address": {
         "@type": "PostalAddress",
         "streetAddress": "Praça Dr. João Mendes, 42, Sala A17, Conj. 177",
@@ -540,7 +540,7 @@ button { font: inherit; }
   box-shadow: 0 40px 80px -40px rgba(0,0,0,0.6);
 }
 .orc-card-head { margin-bottom: 28px; }
-.orc-card-head h3 {
+.orc-card-head .orc-card-title {
   font-family: 'Montserrat', sans-serif; font-weight: 800;
   font-size: 1.05rem; letter-spacing: 0.06em; text-transform: uppercase;
   color: var(--brown-dark); margin-bottom: 6px;
@@ -686,7 +686,7 @@ select.input {
   margin-bottom: 22px;
 }
 .orc-success .success-mark svg { width: 22px; height: 22px; color: var(--gold-muted); }
-.orc-success h3 {
+.orc-success .orc-success-title {
   font-family: 'Montserrat', sans-serif; font-weight: 800;
   font-size: 1.15rem; letter-spacing: 0.04em; text-transform: uppercase;
   color: var(--brown-dark); margin-bottom: 10px;
@@ -907,7 +907,9 @@ footer p { color:rgba(245,237,216,0.32); font-size:0.78rem; }
 @media (max-width:640px) {
   .container { padding:0 20px; }
   .hero-left { padding:110px 0 44px; }
-  .hero-label { font-size:0.62rem; letter-spacing:0.2em; gap:10px; white-space:nowrap; }
+  .hero-label { font-size:0.62rem; letter-spacing:0.2em; gap:10px; white-space:normal; line-height:1.7; }
+  .hero-label::after { display:none; }
+  .hero-label .hl-2 { display:block; }
   .hero-label::before, .hero-label::after { width:24px; }
   .hero-btns .btn { width:100%; }
   .process-steps { grid-template-columns:1fr; gap:40px; }
@@ -1012,7 +1014,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </div>
   <div class="container">
     <div class="hero-left">
-      <h1 class="hero-label">Studios &amp; Apartamentos Planejados</h1>
+      <h1 class="hero-label"><span>Studios &amp; Apartamentos <span class="hl-2">Planejados em SP</span></span></h1>
       <p class="hero-h1">
         INTELIGÊNCIA<br>EM ESPAÇOS
         <span class="accent">COMPACTOS</span>
@@ -1130,7 +1132,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
     <div class="orc-card reveal" id="orcCard">
       <div class="orc-card-head">
-        <h3>Solicitar orçamento</h3>
+        <div class="orc-card-title">Solicitar orçamento</div>
         <p>Campos marcados com * são obrigatórios.</p>
       </div>
 
@@ -1237,7 +1239,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
       <div class="orc-success" role="status" aria-live="polite">
         <div class="success-mark"><svg aria-hidden="true"><use href="#icon-check-lg"/></svg></div>
-        <h3 id="successTitle">Solicitação enviada</h3>
+        <div class="orc-success-title" id="successTitle">Solicitação enviada</div>
         <p>Recebemos os dados do seu imóvel e nossa equipe vai entrar em contato. <span id="successWaMsg">Também abrimos o WhatsApp com a sua mensagem pronta, caso prefira conversar por lá agora.</span></p>
         <p>Respondemos em até 2 horas no horário comercial.</p>
         <div class="success-actions">
@@ -1377,7 +1379,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <li><a href="https://www.linkedin.com/company/almeida-interiores" target="_blank" rel="noopener">LinkedIn</a></li>
         <li><a href="https://wa.me/5511911501690" target="_blank" rel="noopener">WhatsApp</a></li>
       </ul>
-      <p>© 2026 Almeida Interiores · SGRG Arquitetura e Marcenaria Ltda · CNPJ 67.896.314/0001-95</p>
+      <p>© 2026 Almeida Interiores · SGRG Arquitetura e Marcenaria Ltda · CNPJ 67.896.314/0001-95 · Praça Dr. João Mendes, 42, Centro, São Paulo/SP</p>
     </div>
   </div>
 </footer>
