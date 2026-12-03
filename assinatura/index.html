@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Assinatura de E-mail | Almeida Interiores</title>
+<link rel="icon" href="/assets/favicon-32.png" sizes="32x32">
+<style>
+@font-face{font-family:Montserrat;src:url(/assets/fonts/montserrat-latin-wght-normal.woff2) format('woff2');font-weight:100 900;font-display:swap}
+@font-face{font-family:Lato;src:url(/assets/fonts/lato-latin-400-normal.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:Lato;src:url(/assets/fonts/lato-latin-700-normal.woff2) format('woff2');font-weight:700;font-display:swap}
+:root{--brown-dark:#2A1508;--brown:#3B1F0E;--gold:#C8841A;--cream:#FAF5EC;--text:#5a3a22;--line:rgba(59,31,14,.14)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--brown-dark)}
+body{font-family:Lato,Arial,sans-serif;color:var(--brown);background:var(--cream);line-height:1.6;min-height:100vh}
+header{background:var(--brown-dark);color:var(--cream);padding:28px 16px 30px}
+.wrap{max-width:1080px;margin:0 auto}
+header .k{font-family:Montserrat,sans-serif;font-size:.68rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);display:flex;align-items:center;gap:12px}
+header .k::before{content:'';width:36px;height:1px;background:var(--gold)}
+header h1{font-family:Montserrat,sans-serif;font-weight:800;font-size:clamp(1.5rem,4vw,2.2rem);letter-spacing:.02em;margin-top:10px;text-transform:uppercase}
+header p{color:rgba(245,237,216,.72);max-width:640px;margin-top:6px}
+main{padding:36px 16px 70px}
+.grid{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:40px;align-items:start}
+.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:26px}
+.card h2{font-family:Montserrat,sans-serif;font-size:.78rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--brown-dark);margin-bottom:18px}
+label{display:block;font-family:Montserrat,sans-serif;font-size:.7rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--text);margin:14px 0 6px}
+label:first-of-type{margin-top:0}
+input{width:100%;font:inherit;font-size:16px;padding:11px 12px;border:1px solid rgba(59,31,14,.22);border-radius:6px;background:var(--cream);color:var(--brown-dark)}
+input:focus{outline:2px solid var(--gold);outline-offset:1px;border-color:transparent}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;margin-top:22px;padding:15px 18px;border:0;border-radius:6px;background:var(--gold);color:var(--brown-dark);font-family:Montserrat,sans-serif;font-weight:700;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;transition:background .25s,transform .25s}
+.btn:hover{background:#d8952c}
+.btn:active{transform:scale(.98)}
+.btn.ok{background:#2f6b3a;color:#fff}
+.btn-sec{background:transparent;border:1px solid rgba(59,31,14,.25);margin-top:10px}
+.btn-sec:hover{background:rgba(200,132,26,.1)}
+.status{font-size:.88rem;margin-top:10px;min-height:1.4em;color:var(--text)}
+.preview{background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.mail-bar{display:flex;gap:6px;padding:12px 16px;border-bottom:1px solid var(--line);background:#f6f1e8}
+.mail-bar i{width:10px;height:10px;border-radius:50%;background:rgba(59,31,14,.18)}
+.mail-body{padding:24px 20px 28px;font-family:Arial,sans-serif;font-size:14px;color:#222}
+.mail-body .fake{color:#555;margin-bottom:22px}
+.steps{margin-top:34px}
+.steps h2{font-family:Montserrat,sans-serif;font-size:.78rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--brown-dark);margin-bottom:14px}
+.steps ol{padding-left:20px;display:grid;gap:8px}
+.steps li::marker{color:var(--gold);font-weight:700}
+.note{margin-top:18px;padding:14px 16px;border-left:3px solid var(--gold);background:rgba(200,132,26,.08);font-size:.92rem;border-radius:0 6px 6px 0}
+code{font-size:.9em;background:rgba(59,31,14,.07);padding:1px 5px;border-radius:4px}
+@media (max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="k">Uso interno</div>
+    <h1>Assinatura de e-mail</h1>
+    <p>Preencha seus dados, copie a assinatura e cole no Gmail. A animação, os ícones e os links já vão junto.</p>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <div class="grid">
+      <form class="card" id="f" autocomplete="off">
+        <h2>Seus dados</h2>
+        <label for="nome">Nome</label>
+        <input id="nome" value="" placeholder="Ex.: Maria Almeida" maxlength="60">
+        <label for="cargo">Cargo</label>
+        <input id="cargo" value="Atendimento e Projetos" maxlength="60">
+        <label for="tel">WhatsApp</label>
+        <input id="tel" value="(11) 91150-1690" inputmode="tel" maxlength="20">
+        <label for="mail">E-mail</label>
+        <input id="mail" type="email" value="contato@almeidainteriores.com.br" maxlength="80">
+        <button class="btn" type="button" id="copy">Copiar assinatura</button>
+        <button class="btn btn-sec" type="button" id="copyHtml">Copiar código HTML</button>
+        <p class="status" id="st" role="status" aria-live="polite"></p>
+      </form>
+
+      <div>
+        <div class="preview">
+          <div class="mail-bar"><i></i><i></i><i></i></div>
+          <div class="mail-body">
+            <p class="fake">Olá! Segue em anexo a proposta do seu projeto.<br>Qualquer dúvida, estou à disposição.</p>
+            <div id="sig"></div>
+          </div>
+        </div>
+
+        <div class="steps">
+          <h2>Como colocar no Gmail (computador)</h2>
+          <ol>
+            <li>Clique em <strong>Copiar assinatura</strong>.</li>
+            <li>No Gmail, abra a engrenagem ⚙️ → <strong>Ver todas as configurações</strong> → aba <strong>Geral</strong>.</li>
+            <li>Desça até <strong>Assinatura</strong> → <strong>Criar nova</strong>, dê um nome (ex.: <code>Almeida</code>) e cole com <code>Ctrl + V</code> (no Mac, <code>⌘ + V</code>).</li>
+            <li>Logo abaixo, em <strong>Padrões de assinatura</strong>, escolha essa assinatura para <em>novos e-mails</em> e para <em>respostas/encaminhamentos</em>.</li>
+            <li>Desça até o fim da página e clique em <strong>Salvar alterações</strong>.</li>
+          </ol>
+          <div class="note">
+            <strong>No app do Gmail no celular</strong> a assinatura é só texto, sem imagem. Os e-mails enviados pelo computador saem com a versão completa.
+            Se a animação não aparecer no Outlook, é normal: ele mostra só o primeiro quadro, que já traz a marca completa.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<script>
+(function () {
+  var BASE = 'https://www.almeidainteriores.com.br';
+  var A = BASE + '/assets/assinatura/';
+  var UTM = 'utm_source=email&utm_medium=assinatura&utm_campaign=assinatura_email';
+  var MAPS = 'https://share.google/gJ3i3K39TfLs3SPkk';
+
+  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function digits(s) { return String(s).replace(/\D/g, ''); }
+
+  function row(icon, html) {
+    return '<tr><td style="padding:0 10px 7px 0;vertical-align:middle;width:22px;">' +
+      '<img src="' + A + icon + '.png" width="22" height="22" alt="" style="display:block;border:0;width:22px;height:22px;"></td>' +
+      '<td style="padding:0 0 7px 0;vertical-align:middle;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:18px;color:#5a3a22;">' + html + '</td></tr>';
+  }
+  function link(href, text) {
+    return '<a href="' + href + '" style="color:#5a3a22;text-decoration:none;">' + text + '</a>';
+  }
+
+  function build(d) {
+    var nome = esc(d.nome.trim() || 'Almeida Interiores');
+    var cargo = esc(d.cargo.trim());
+    var tel = esc(d.tel.trim());
+    var wa = digits(d.tel);
+    if (wa && wa.indexOf('55') !== 0) wa = '55' + wa;
+    var mail = esc(d.mail.trim());
+
+    return '' +
+    '<table cellpadding="0" cellspacing="0" border="0" role="presentation" style="width:100%;max-width:520px;border-collapse:collapse;font-family:Arial,Helvetica,sans-serif;">' +
+      '<tr><td style="padding:0 0 16px 0;">' +
+        '<a href="' + BASE + '/?' + UTM + '&utm_content=banner" style="text-decoration:none;">' +
+        '<img src="' + A + 'banner.gif" width="520" height="140" alt="Almeida Interiores: studios e apartamentos planejados em São Paulo" style="display:block;border:0;width:100%;max-width:520px;height:auto;border-radius:6px;"></a>' +
+      '</td></tr>' +
+      '<tr><td style="padding:0 0 2px 0;font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:20px;font-weight:bold;letter-spacing:1px;text-transform:uppercase;color:#2A1508;">' + nome + '</td></tr>' +
+      (cargo ? '<tr><td style="padding:0 0 12px 0;font-family:Arial,Helvetica,sans-serif;font-size:11px;line-height:16px;font-weight:bold;letter-spacing:2px;text-transform:uppercase;color:#C8841A;">' + cargo + '</td></tr>' : '<tr><td style="padding:0 0 10px 0;"></td></tr>') +
+      '<tr><td style="padding:0 0 12px 0;border-top:1px solid #e6d9c4;font-size:0;line-height:0;">&nbsp;</td></tr>' +
+      '<tr><td style="padding:0;">' +
+        '<table cellpadding="0" cellspacing="0" border="0" role="presentation" style="border-collapse:collapse;">' +
+          (wa ? row('whatsapp', link('https://wa.me/' + wa, tel)) : '') +
+          (mail ? row('email', link('mailto:' + mail, mail)) : '') +
+          row('site', link(BASE + '/?' + UTM + '&utm_content=link_site', 'almeidainteriores.com.br')) +
+          row('endereco', link(MAPS, 'Praça Dr. João Mendes, 42 · Centro · São Paulo/SP')) +
+        '</table>' +
+      '</td></tr>' +
+      '<tr><td style="padding:10px 0 0 0;">' +
+        '<table cellpadding="0" cellspacing="0" border="0" role="presentation" style="border-collapse:collapse;"><tr>' +
+          '<td style="padding:0 14px 0 0;vertical-align:middle;">' +
+            '<table cellpadding="0" cellspacing="0" border="0" role="presentation" style="border-collapse:collapse;"><tr>' +
+              '<td style="background:#C8841A;border-radius:4px;">' +
+                '<a href="' + BASE + '/?' + UTM + '&utm_content=botao_orcamento#orcamento" style="display:inline-block;padding:9px 16px;font-family:Arial,Helvetica,sans-serif;font-size:11px;line-height:14px;font-weight:bold;letter-spacing:1.5px;text-transform:uppercase;color:#2A1508;text-decoration:none;">Solicitar orçamento &rarr;</a>' +
+              '</td></tr></table>' +
+          '</td>' +
+          '<td style="padding:0 8px 0 0;vertical-align:middle;"><a href="https://www.instagram.com/almeida_interior/" style="text-decoration:none;"><img src="' + A + 'instagram.png" width="26" height="26" alt="Instagram" style="display:block;border:0;width:26px;height:26px;"></a></td>' +
+          '<td style="padding:0;vertical-align:middle;"><a href="https://www.linkedin.com/company/almeida-interiores" style="text-decoration:none;"><img src="' + A + 'linkedin.png" width="26" height="26" alt="LinkedIn" style="display:block;border:0;width:26px;height:26px;"></a></td>' +
+        '</tr></table>' +
+      '</td></tr>' +
+      '<tr><td style="padding:14px 0 0 0;font-family:Arial,Helvetica,sans-serif;font-size:10px;line-height:14px;color:#9a8670;">SGRG Arquitetura e Marcenaria Ltda · CNPJ 67.896.314/0001-95</td></tr>' +
+    '</table>';
+  }
+
+  var ids = ['nome', 'cargo', 'tel', 'mail'];
+  var sig = document.getElementById('sig');
+  var st = document.getElementById('st');
+
+  function data() { var d = {}; ids.forEach(function (k) { d[k] = document.getElementById(k).value; }); return d; }
+  function render() { sig.innerHTML = build(data()); }
+  ids.forEach(function (k) {
+    var el = document.getElementById(k);
+    try { var v = localStorage.getItem('sig_' + k); if (v !== null) el.value = v; } catch (e) {}
+    el.addEventListener('input', function () { try { localStorage.setItem('sig_' + k, el.value); } catch (e) {} render(); });
+  });
+  render();
+
+  function flash(btn, text) {
+    var old = btn.textContent; btn.textContent = text; btn.classList.add('ok');
+    setTimeout(function () { btn.textContent = old; btn.classList.remove('ok'); }, 2200);
+  }
+  function selectCopy() {
+    var r = document.createRange(); r.selectNodeContents(sig);
+    var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+    var ok = false; try { ok = document.execCommand('copy'); } catch (e) {}
+    s.removeAllRanges(); return ok;
+  }
+
+  document.getElementById('copy').addEventListener('click', function () {
+    var btn = this, html = build(data());
+    var done = function () { flash(btn, 'Copiado ✓'); st.textContent = 'Agora cole no Gmail, em Configurações → Assinatura.'; };
+    if (window.ClipboardItem && navigator.clipboard && navigator.clipboard.write) {
+      navigator.clipboard.write([new ClipboardItem({
+        'text/html': new Blob([html], { type: 'text/html' }),
+        'text/plain': new Blob([sig.innerText], { type: 'text/plain' })
+      })]).then(done, function () { selectCopy() ? done() : (st.textContent = 'Não consegui copiar. Selecione a assinatura ao lado com o mouse e use Ctrl + C.'); });
+    } else if (selectCopy()) { done(); }
+    else { st.textContent = 'Não consegui copiar. Selecione a assinatura ao lado com o mouse e use Ctrl + C.'; }
+  });
+
+  document.getElementById('copyHtml').addEventListener('click', function () {
+    var btn = this, html = build(data());
+    navigator.clipboard.writeText(html).then(function () { flash(btn, 'Código copiado ✓'); st.textContent = 'Código HTML copiado (para Outlook, Apple Mail ou outros programas).'; },
+      function () { st.textContent = 'Não consegui copiar o código.'; });
+  });
+})();
+</script>
+</body>
+</html>

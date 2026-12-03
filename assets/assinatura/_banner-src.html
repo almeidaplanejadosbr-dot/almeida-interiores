@@ -1,0 +1,47 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="robots" content="noindex">
+<style>
+@font-face{font-family:Montserrat;src:url(/assets/fonts/montserrat-latin-wght-normal.woff2) format('woff2');font-weight:100 900}
+@font-face{font-family:Lato;src:url(/assets/fonts/lato-latin-400-normal.woff2) format('woff2');font-weight:400}
+@font-face{font-family:Lato;src:url(/assets/fonts/lato-latin-300-italic.woff2) format('woff2');font-weight:300;font-style:italic}
+:root{--T:6s}
+html,body{margin:0;background:#2A1508}
+.b{position:relative;width:1040px;height:280px;overflow:hidden;
+ background:radial-gradient(120% 140% at 12% 50%,#4a2812 0%,#3B1F0E 38%,#2A1508 78%)}
+/* fine wood grain */
+.b::before{content:none}
+.b::after{content:'';position:absolute;left:0;right:0;bottom:0;height:4px;background:linear-gradient(90deg,#C8841A,#e2a64a 50%,#C8841A)}
+.cube{position:absolute;left:56px;top:34px;width:212px;height:212px}
+.cube img{width:100%;height:100%;display:block;filter:drop-shadow(0 18px 22px rgba(0,0,0,.45))}
+.shine{position:absolute;inset:0;-webkit-mask:url(/assets/favicon-512.png) center/contain no-repeat;mask:url(/assets/favicon-512.png) center/contain no-repeat;overflow:hidden}
+.shine::before{content:'';position:absolute;top:-20%;bottom:-20%;width:38%;left:-60%;
+ background:linear-gradient(100deg,transparent,rgba(255,236,200,.55),transparent);transform:skewX(-18deg);animation:sweep var(--T) ease-in-out infinite}
+.txt{position:absolute;left:318px;top:52px;right:40px}
+.wm{font-family:Montserrat;font-weight:800;font-size:66px;letter-spacing:.06em;color:#FAF5EC;line-height:1}
+.sub{font-family:Montserrat;font-weight:400;font-size:21px;letter-spacing:.62em;color:#C8841A;margin-top:12px}
+.line{height:2px;background:#C8841A;margin:22px 0 0;width:0;animation:draw var(--T) cubic-bezier(.65,0,.35,1) infinite}
+.tags{position:relative;height:40px;margin-top:20px}
+.tag{position:absolute;left:0;top:0;font-family:Lato;font-weight:300;font-style:italic;font-size:30px;color:rgba(250,245,236,.86);opacity:0;white-space:nowrap;animation:tag var(--T) ease-in-out infinite}
+.tag b{font-style:normal;font-family:Montserrat;font-weight:700;font-size:17px;letter-spacing:.22em;color:#C8841A;margin-right:14px;vertical-align:4px}
+.tag:nth-child(1){animation-delay:calc(var(--T)*-0.0)}
+.tag:nth-child(2){animation-delay:calc(var(--T)*-0.75)}
+.tag:nth-child(3){animation-delay:calc(var(--T)*-0.5)}
+.tag:nth-child(4){animation-delay:calc(var(--T)*-0.25)}
+@keyframes tag{0%,2%{opacity:1;transform:none}21%{opacity:1;transform:none}25%{opacity:0;transform:translateY(-14px)}25.01%,96%{opacity:0;transform:translateY(14px)}100%{opacity:1;transform:none}}
+@keyframes draw{0%{width:100%}6%{width:100%}12%{width:0}18%{width:100%}100%{width:100%}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes sweep{0%,30%{left:-60%}55%,100%{left:130%}}
+</style></head><body>
+<div class="b">
+ <div class="cube"><img src="/assets/favicon-512.png" alt=""><div class="shine"></div></div>
+ <div class="txt">
+  <div class="wm">ALMEIDA</div>
+  <div class="sub">INTERIORES</div>
+  <div class="line"></div>
+  <div class="tags">
+   <div class="tag"><b>01</b>Projeto 3D e render</div>
+   <div class="tag"><b>02</b>Marcenaria sob medida</div>
+   <div class="tag"><b>03</b>Instalação com garantia</div>
+   <div class="tag"><b>04</b>Studios &amp; apartamentos em SP</div>
+  </div>
+ </div>
+</div></body></html>
