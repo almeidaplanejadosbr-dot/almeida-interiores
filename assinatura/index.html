@@ -69,8 +69,6 @@ code{font-size:.9em;background:rgba(59,31,14,.07);padding:1px 5px;border-radius:
         <input id="cargo" value="Atendimento e Projetos" maxlength="60">
         <label for="tel">WhatsApp</label>
         <input id="tel" value="(11) 91150-1690" inputmode="tel" maxlength="20">
-        <label for="mail">E-mail</label>
-        <input id="mail" type="email" value="contato@almeidainteriores.com.br" maxlength="80">
         <button class="btn" type="button" id="copy">Copiar assinatura</button>
         <button class="btn btn-sec" type="button" id="copyHtml">Copiar código HTML</button>
         <p class="status" id="st" role="status" aria-live="polite"></p>
@@ -80,7 +78,6 @@ code{font-size:.9em;background:rgba(59,31,14,.07);padding:1px 5px;border-radius:
         <div class="preview">
           <div class="mail-bar"><i></i><i></i><i></i></div>
           <div class="mail-body">
-            <p class="fake">Olá! Segue em anexo a proposta do seu projeto.<br>Qualquer dúvida, estou à disposição.</p>
             <div id="sig"></div>
           </div>
         </div>
@@ -129,21 +126,19 @@ code{font-size:.9em;background:rgba(59,31,14,.07);padding:1px 5px;border-radius:
     var tel = esc(d.tel.trim());
     var wa = digits(d.tel);
     if (wa && wa.indexOf('55') !== 0) wa = '55' + wa;
-    var mail = esc(d.mail.trim());
 
     return '' +
     '<table cellpadding="0" cellspacing="0" border="0" role="presentation" style="width:100%;max-width:520px;border-collapse:collapse;font-family:Arial,Helvetica,sans-serif;">' +
       '<tr><td style="padding:0 0 16px 0;">' +
         '<a href="' + BASE + '/?' + UTM + '&utm_content=banner" style="text-decoration:none;">' +
-        '<img src="' + A + 'banner.gif" width="520" height="140" alt="Almeida Interiores: studios e apartamentos planejados em São Paulo" style="display:block;border:0;width:100%;max-width:520px;height:auto;border-radius:6px;"></a>' +
+        '<img src="' + A + 'banner.gif?v=2" width="520" height="140" alt="Almeida Interiores: studios e apartamentos planejados em São Paulo" style="display:block;border:0;width:100%;max-width:520px;height:auto;border-radius:6px;"></a>' +
       '</td></tr>' +
       '<tr><td style="padding:0 0 2px 0;font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:20px;font-weight:bold;letter-spacing:1px;text-transform:uppercase;color:#2A1508;">' + nome + '</td></tr>' +
       (cargo ? '<tr><td style="padding:0 0 12px 0;font-family:Arial,Helvetica,sans-serif;font-size:11px;line-height:16px;font-weight:bold;letter-spacing:2px;text-transform:uppercase;color:#C8841A;">' + cargo + '</td></tr>' : '<tr><td style="padding:0 0 10px 0;"></td></tr>') +
       '<tr><td style="padding:0 0 12px 0;border-top:1px solid #e6d9c4;font-size:0;line-height:0;">&nbsp;</td></tr>' +
       '<tr><td style="padding:0;">' +
         '<table cellpadding="0" cellspacing="0" border="0" role="presentation" style="border-collapse:collapse;">' +
-          (wa ? row('whatsapp', link('https://wa.me/' + wa, tel)) : '') +
-          (mail ? row('email', link('mailto:' + mail, mail)) : '') +
+          (wa ? row('whatsapp', link('https://wa.me/' + wa, 'WhatsApp: ' + tel)) : '') +
           row('site', link(BASE + '/?' + UTM + '&utm_content=link_site', 'almeidainteriores.com.br')) +
           row('endereco', link(MAPS, 'Praça Dr. João Mendes, 42 · Centro · São Paulo/SP')) +
         '</table>' +
@@ -156,15 +151,20 @@ code{font-size:.9em;background:rgba(59,31,14,.07);padding:1px 5px;border-radius:
                 '<a href="' + BASE + '/?' + UTM + '&utm_content=botao_orcamento#orcamento" style="display:inline-block;padding:9px 16px;font-family:Arial,Helvetica,sans-serif;font-size:11px;line-height:14px;font-weight:bold;letter-spacing:1.5px;text-transform:uppercase;color:#2A1508;text-decoration:none;">Solicitar orçamento &rarr;</a>' +
               '</td></tr></table>' +
           '</td>' +
+          (wa ? '<td style="padding:0 14px 0 0;vertical-align:middle;">' +
+            '<table cellpadding="0" cellspacing="0" border="0" role="presentation" style="border-collapse:collapse;"><tr>' +
+              '<td style="background:#25D366;border-radius:4px;">' +
+                '<a href="https://wa.me/' + wa + '?text=' + encodeURIComponent('Olá! Vim pelo seu e-mail e gostaria de falar sobre um projeto.') + '" style="display:inline-block;padding:9px 16px;font-family:Arial,Helvetica,sans-serif;font-size:11px;line-height:14px;font-weight:bold;letter-spacing:1.5px;text-transform:uppercase;color:#ffffff;text-decoration:none;">WhatsApp &rarr;</a>' +
+              '</td></tr></table>' +
+          '</td>' : '') +
           '<td style="padding:0 8px 0 0;vertical-align:middle;"><a href="https://www.instagram.com/almeida_interior/" style="text-decoration:none;"><img src="' + A + 'instagram.png" width="26" height="26" alt="Instagram" style="display:block;border:0;width:26px;height:26px;"></a></td>' +
           '<td style="padding:0;vertical-align:middle;"><a href="https://www.linkedin.com/company/almeida-interiores" style="text-decoration:none;"><img src="' + A + 'linkedin.png" width="26" height="26" alt="LinkedIn" style="display:block;border:0;width:26px;height:26px;"></a></td>' +
         '</tr></table>' +
       '</td></tr>' +
-      '<tr><td style="padding:14px 0 0 0;font-family:Arial,Helvetica,sans-serif;font-size:10px;line-height:14px;color:#9a8670;">SGRG Arquitetura e Marcenaria Ltda · CNPJ 67.896.314/0001-95</td></tr>' +
     '</table>';
   }
 
-  var ids = ['nome', 'cargo', 'tel', 'mail'];
+  var ids = ['nome', 'cargo', 'tel'];
   var sig = document.getElementById('sig');
   var st = document.getElementById('st');
 
