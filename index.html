@@ -5,7 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <!-- Google Tag Manager: as tags do Google Ads e do GA4 são disparadas pelo GTM.
      O site não chama gtag(); ele só envia eventos ao dataLayer. -->
-<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+<script>(function(w,d,s,l,i){
+/* Não carrega o GTM (GA4 e Google Ads) para robôs: navegadores automatizados,
+   user agents de bots e a tela 800x600 típica dos robôs vistos no GA4. */
+var n=w.navigator||{},ua=n.userAgent||'',sc=w.screen||{};
+if(n.webdriver||/bot|crawl|spider|slurp|headless|lighthouse|pagespeed|gtmetrix|ptst|preview|scan/i.test(ua)||(sc.width===800&&sc.height===600)){w.__almeidaBot=true;return;}
+w[l]=w[l]||[];w[l].push({'gtm.start':
 new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
 j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
