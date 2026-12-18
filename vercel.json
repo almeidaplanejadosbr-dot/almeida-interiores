@@ -3,12 +3,12 @@
     {
       "source": "/index.html",
       "destination": "/",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/politica-de-privacidade",
       "destination": "/politica-de-privacidade.html",
-      "permanent": true
+      "statusCode": 301
     }
   ],
   "headers": [
