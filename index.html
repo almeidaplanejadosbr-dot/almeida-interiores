@@ -765,6 +765,18 @@ select.input {
 /* ============================================================
    CTA FINAL
    ============================================================ */
+#depoimentos { background: var(--cream); padding: 110px 0; }
+.dep-list { list-style:none; display:grid; grid-template-columns:repeat(3,1fr); gap:24px; }
+.dep-card { background:var(--white); border:1px solid rgba(59,31,14,0.1); border-radius:10px; padding:32px 28px 28px; display:flex; flex-direction:column; box-shadow:0 10px 30px rgba(42,21,8,0.06); }
+.dep-stars { color:var(--gold); font-size:1rem; letter-spacing:0.18em; margin-bottom:16px; }
+.dep-card blockquote { margin:0 0 22px; flex:1; }
+.dep-card blockquote p { font-size:0.98rem; line-height:1.75; color:var(--brown); font-style:italic; }
+.dep-author { font-family:'Montserrat',sans-serif; font-weight:800; font-size:0.78rem; letter-spacing:0.1em; text-transform:uppercase; color:var(--brown-dark); padding-top:16px; border-top:1px solid rgba(59,31,14,0.12); }
+.dep-author span { font-weight:500; letter-spacing:0.04em; text-transform:none; color:var(--text-warm); }
+.dep-more { text-align:center; margin-top:2.8rem; }
+.dep-more a { display:inline-flex; align-items:center; gap:10px; font-family:'Montserrat',sans-serif; font-weight:700; font-size:0.76rem; letter-spacing:0.14em; text-transform:uppercase; color:var(--brown-dark); text-decoration:none; border-bottom:1px solid var(--gold); padding-bottom:6px; transition:color var(--dur-fast) var(--ease); }
+.dep-more a:hover { color:var(--gold-muted); }
+
 #contato {
   background: var(--brown-dark);
   background-image: var(--pattern);
@@ -905,6 +917,8 @@ footer p { color:rgba(245,237,216,0.32); font-size:0.78rem; }
   .qs-left { padding:72px 28px; }
   .qs-right { min-height:320px; }
   .dif-list { grid-template-columns:1fr; }
+  .dep-list { grid-template-columns:1fr; gap:16px; }
+  #depoimentos { padding:84px 0; }
   #como-trabalhamos, #orcamento, #compromisso, #diferenciais { padding:84px 0; }
   #contato { padding:96px 0; }
 }
@@ -1334,6 +1348,39 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="dif-cta reveal">
       <a href="#orcamento" class="btn btn-dark">
         Solicitar Orçamento
+        <svg width="16" height="16" aria-hidden="true"><use href="#icon-arrow"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     DEPOIMENTOS (avaliações reais do Perfil da Empresa no Google)
+     ============================================================ -->
+<section id="depoimentos">
+  <div class="container">
+    <h2 class="section-title-lg reveal" style="text-align:center;">
+      QUEM JÁ RECEBEU<br><span class="accent">O APARTAMENTO PRONTO</span>
+    </h2>
+    <ul class="dep-list">
+      <li class="dep-card reveal">
+        <span class="dep-stars" role="img" aria-label="5 de 5 estrelas">★★★★★</span>
+        <blockquote><p>“Tive uma ótima experiência com a empresa. Desenvolveram um projeto totalmente personalizado, do jeito que eu queria, com excelente qualidade de materiais e acabamento. Serviço profissional, organizado e dentro do prazo. Recomendo!”</p></blockquote>
+        <p class="dep-author">Everson <span>· avaliação no Google</span></p>
+      </li>
+      <li class="dep-card reveal">
+        <span class="dep-stars" role="img" aria-label="5 de 5 estrelas">★★★★★</span>
+        <blockquote><p>“Atendimento excepcional desde o primeiro contato. Profissionais me deixaram bem tranquilo quanto a execução do serviço. Excelente custo x benefício.”</p></blockquote>
+        <p class="dep-author">Emerson <span>· avaliação no Google</span></p>
+      </li>
+      <li class="dep-card reveal">
+        <span class="dep-stars" role="img" aria-label="5 de 5 estrelas">★★★★★</span>
+        <blockquote><p>“Ótima empresa entrega no prazo, madeiras de qualidade, super recomendo.”</p></blockquote>
+        <p class="dep-author">David <span>· avaliação no Google</span></p>
+      </li>
+    </ul>
+    <div class="dep-more reveal">
+      <a href="https://maps.google.com/maps?cid=3305352449395160755" target="_blank" rel="noopener">Ver todas as avaliações no Google
         <svg width="16" height="16" aria-hidden="true"><use href="#icon-arrow"/></svg>
       </a>
     </div>
