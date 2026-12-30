@@ -1189,6 +1189,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </div>
 
       <form id="leadForm" novalidate>
+        <!-- Anti-spam: invisível para pessoas; robôs costumam marcar -->
+        <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
         <!-- Campo anti-spam: invisível para pessoas, robôs costumam preenchê-lo -->
         <div class="form-progress">
           <div class="form-progress-bar" aria-hidden="true"><span></span></div>
@@ -1294,13 +1296,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
         <div class="form-actions">
           <button type="submit" class="btn btn-gold" id="leadSubmit">
-            <span class="btn-label">Enviar pelo WhatsApp</span>
+            <span class="btn-label">Enviar solicitação</span>
             <svg width="16" height="16" aria-hidden="true"><use href="#icon-arrow"/></svg>
           </button>
           <p class="form-status" id="leadStatus" role="alert" hidden></p>
           <p class="form-eta"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Respondemos em até 2 horas no horário comercial.</p>
           <button type="button" class="btn-text step-back">← Voltar</button>
-          <p class="form-note">Ao tocar em enviar, abrimos o WhatsApp com a sua mensagem pronta para a nossa equipe. Ao enviar, você concorda com a nossa <a href="politica-de-privacidade.html" target="_blank" rel="noopener">Política de Privacidade</a>.</p>
+          <p class="form-note">Seus dados chegam por e-mail à nossa equipe e abrimos o WhatsApp com a sua mensagem pronta. Ao enviar, você concorda com a nossa <a href="politica-de-privacidade.html" target="_blank" rel="noopener">Política de Privacidade</a>.</p>
         </div>
         </div>
       </form>
@@ -1807,19 +1809,51 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     };
     var url = 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(buildMessage(data));
 
-    // O pedido vai direto para o WhatsApp da Almeida, com a mensagem pronta.
-    // Abrir por script não gera evento de clique: o contato é contado aqui, uma vez.
-    tracking.leadConverted = true; // cliques seguintes no WhatsApp viram whatsapp_click_extra (só GA4)
-    dlPush({ event: 'whatsapp_contato', transaction_id: newId('wa'), link_url: 'https://wa.me/' + WA_NUMBER, link_location: 'formulario_orcamento' });
-    var win = window.open(url, '_blank');
-    if (win) win.opener = null;
-    document.getElementById('successWa').href = url;
-    document.getElementById('successWaMsg').textContent = win
-      ? 'Abrimos o WhatsApp com os seus dados. É só tocar em enviar para a mensagem chegar à nossa equipe.'
-      : 'Toque no botão abaixo para abrir o WhatsApp com os seus dados e enviar a mensagem para a nossa equipe.';
-    document.getElementById('successWaLabel').textContent = win ? 'Abrir WhatsApp novamente' : 'Enviar pelo WhatsApp';
-    card.classList.add('sent');
-    card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    // 1) Envia o pedido por e-mail (Web3Forms); 2) abre o WhatsApp com a mensagem pronta.
+    // Conversão: e-mail confirmado = lead_confirmado; sem e-mail, o WhatsApp aberto conta como contato.
+    setSending(true);
+    var done = false;
+    function finish(confirmed) {
+      if (done) return;
+      done = true;
+      setSending(false);
+      if (confirmed) {
+        tracking.leadConverted = true;
+        dlPush({ event: 'lead_confirmado', transaction_id: newId('lead'), form_name: 'solicitar_orcamento' });
+      }
+      var win = window.open(url, '_blank');
+      if (win) win.opener = null;
+      if (!confirmed && win) {
+        tracking.leadConverted = true;
+        dlPush({ event: 'whatsapp_contato', transaction_id: newId('wa'), link_url: 'https://wa.me/' + WA_NUMBER, link_location: 'formulario_orcamento' });
+      }
+      document.getElementById('successWa').href = url;
+      document.getElementById('successWaMsg').textContent = win
+        ? (confirmed ? 'Recebemos o seu pedido e abrimos o WhatsApp com os seus dados para agilizar a conversa.'
+                     : 'Abrimos o WhatsApp com os seus dados. É só tocar em enviar para a mensagem chegar à nossa equipe.')
+        : (confirmed ? 'Recebemos o seu pedido. Se quiser agilizar, toque abaixo para conversar com a gente pelo WhatsApp.'
+                     : 'Toque no botão abaixo para abrir o WhatsApp com os seus dados e enviar a mensagem para a nossa equipe.');
+      document.getElementById('successWaLabel').textContent = win ? 'Abrir WhatsApp novamente' : 'Enviar pelo WhatsApp';
+      document.getElementById('successTitle').textContent = confirmed ? 'Pedido recebido' : 'Falta só um toque';
+      card.classList.add('sent');
+      card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+    AlmeidaUX.sendLead({
+      'Nome': data.nome,
+      'Telefone': data.telefone,
+      'E-mail': data.email || '—',
+      'Precisa de': data.ambientes,
+      'Metragem do imóvel': data.metragem + ' m²',
+      'Chaves': data.chaves,
+      'Possui planta': data.planta,
+      'Projeto executivo': data.executivo,
+      'Empreendimento/bairro': data.local || '—',
+      replyto: data.email || undefined,
+      subject: 'Novo pedido de orçamento: ' + data.nome + ' (' + data.ambientes + ')'
+    }, form.botcheck && form.botcheck.checked).then(function () { finish(true); }, function (err) {
+      if (window.console) console.warn('[orçamento] e-mail não confirmado:', err && err.message);
+      finish(false);
+    });
   });
 
   document.getElementById('leadReset').addEventListener('click', function () {
