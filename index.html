@@ -952,6 +952,38 @@ footer p { color:rgba(245,237,216,0.32); font-size:0.78rem; }
   .js .reveal, .js .reveal-left, .js .reveal-right { opacity:1; transform:none; }
   .js .qs-right img { transform:none; }
 }
+
+/* Formulário em etapas (só com JavaScript; sem ele, tudo aparece de uma vez) */
+.form-progress { display: none; margin-bottom: 26px; }
+.stepped .form-progress { display: block; }
+.form-progress-bar { height: 4px; border-radius: 4px; background: rgba(59,31,14,0.1); overflow: hidden; }
+.form-progress-bar span { display: block; height: 100%; width: 33%; background: var(--gold); border-radius: 4px; transition: width 0.45s cubic-bezier(0.16, 1, 0.3, 1); }
+.form-progress-text { margin-top: 10px; font-family: 'Montserrat', sans-serif; font-size: 0.7rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-warm); }
+.form-progress-text .fp-name { color: var(--brown-dark); }
+.step-nav { display: none; }
+.stepped .form-group-title { display: none; } /* a barra de progresso já diz a etapa */
+.stepped .step-nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 28px; }
+.stepped .step-nav .step-next { margin-left: auto; padding: 15px 28px; }
+.form-step.active { animation: stepIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) both; }
+@keyframes stepIn { from { opacity: 0; transform: translateX(14px); } to { opacity: 1; transform: none; } }
+.form-actions .step-back { display: none; }
+.stepped .form-actions .step-back { display: inline-flex; margin-top: 14px; }
+.form-eta { display: flex; align-items: center; gap: 8px; margin-top: 14px; font-size: 0.86rem; color: var(--brown); font-weight: 600; }
+.form-eta svg { color: var(--gold); flex-shrink: 0; }
+@media (prefers-reduced-motion: reduce) { .form-step.active { animation: none; } .form-progress-bar span { transition: none; } }
+@media (max-width: 640px) { .stepped .step-nav .step-next { flex: 1; } }
+
+/* Resposta imediata ao toque (regra do 0,1 s): todo botão afunda ao ser apertado */
+.btn, .btn-text, .float-wa, .choice label, .step-back { -webkit-tap-highlight-color: transparent; }
+.btn:active:not([disabled]) { transform: scale(0.97); transition-duration: 0.08s; }
+.btn-text:active { opacity: 0.6; transition-duration: 0.08s; }
+.float-wa:active, .float-wa.show:active { transform: scale(0.92); transition-duration: 0.08s; }
+.choice label:active { transform: scale(0.98); transition-duration: 0.08s; }
+/* Fotos: fundo no tom do site enquanto carregam, sem área em branco */
+img[src*="/assets/projeto-"] { background: linear-gradient(110deg, rgba(200,132,26,0.10) 30%, rgba(200,132,26,0.24) 50%, rgba(200,132,26,0.10) 70%) 0 0 / 300% 100%; animation: imgWait 1.6s linear infinite; }
+img[src*="/assets/projeto-"].loaded { animation: none; background: none; }
+@keyframes imgWait { to { background-position: -150% 0; } }
+@media (prefers-reduced-motion: reduce) { img[src*="/assets/projeto-"] { animation: none; } }
 </style>
 <script>document.documentElement.classList.add('js');</script>
 </head>
@@ -1158,8 +1190,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <form id="leadForm" novalidate>
         <!-- Campo anti-spam: invisível para pessoas, robôs costumam preenchê-lo -->
         <input type="text" name="_gotcha" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <div class="form-progress">
+          <div class="form-progress-bar" aria-hidden="true"><span></span></div>
+          <p class="form-progress-text" aria-live="polite">Passo <span class="fp-num">1</span> de 3 · <span class="fp-name">Seu projeto</span></p>
+        </div>
 
-        <p class="form-group-title">Sobre o projeto</p>
+        <div class="form-step" data-title="Seu projeto">
+        <p class="form-group-title">Seu projeto</p>
         <div class="form-grid">
           <fieldset class="field full" aria-describedby="e-ambientes">
             <legend class="field-label">O que você precisa? *</legend>
@@ -1173,18 +1210,24 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
               <div class="choice check"><input type="checkbox" id="f-amb-office" name="ambientes" value="Home office"><label for="f-amb-office">Home office</label></div>
               <div class="choice check"><input type="checkbox" id="f-amb-outro" name="ambientes" value="Outro ambiente"><label for="f-amb-outro">Outro ambiente</label></div>
             </div>
-            <span class="field-error" id="e-ambientes">Selecione pelo menos uma opção.</span>
+            <span class="field-error" id="e-ambientes">Escolha pelo menos uma opção para continuar.</span>
           </fieldset>
 
           <div class="field full">
             <label for="f-metragem">Metragem aproximada do imóvel *</label>
             <div class="input-suffix">
-              <input class="input" type="number" id="f-metragem" name="metragem" inputmode="decimal" min="10" max="2000" step="any" placeholder="Ex.: 32" required aria-describedby="e-metragem">
+              <input class="input" type="text" id="f-metragem" name="metragem" inputmode="decimal" autocomplete="off" maxlength="12" placeholder="Ex.: 32" required aria-describedby="e-metragem">
               <span>m²</span>
             </div>
-            <span class="field-error" id="e-metragem">Informe a metragem aproximada (entre 10 e 2.000 m²).</span>
+            <span class="field-error" id="e-metragem">Informe a metragem aproximada, entre 10 e 2.000 m². Um valor aproximado já ajuda.</span>
           </div>
 
+        </div>
+        <div class="step-nav"><button type="button" class="btn btn-gold step-next">Continuar <svg width="16" height="16" aria-hidden="true"><use href="#icon-arrow"/></svg></button></div>
+        </div>
+        <div class="form-step" data-title="Sobre o imóvel">
+        <p class="form-group-title">Sobre o imóvel</p>
+        <div class="form-grid">
           <fieldset class="field full" aria-describedby="e-chaves">
             <legend class="field-label">Quando você recebe as chaves? *</legend>
             <div class="choice-group choice-group--stack">
@@ -1225,24 +1268,27 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           </div>
         </div>
 
+        <div class="step-nav"><button type="button" class="btn-text step-back">← Voltar</button><button type="button" class="btn btn-gold step-next">Continuar <svg width="16" height="16" aria-hidden="true"><use href="#icon-arrow"/></svg></button></div>
+        </div>
+        <div class="form-step" data-title="Seus dados">
         <p class="form-group-title">Seus dados</p>
         <div class="form-grid">
           <div class="field full">
             <label for="f-nome">Nome *</label>
             <input class="input" type="text" id="f-nome" name="nome" autocomplete="name" required maxlength="120" aria-describedby="e-nome">
-            <span class="field-error" id="e-nome">Informe seu nome.</span>
+            <span class="field-error" id="e-nome">Como podemos te chamar? Escreva seu nome.</span>
           </div>
 
           <div class="field">
             <label for="f-telefone">WhatsApp *</label>
-            <input class="input" type="tel" id="f-telefone" name="telefone" autocomplete="tel-national" inputmode="tel" placeholder="(11) 90000-0000" required maxlength="16" aria-describedby="e-telefone">
-            <span class="field-error" id="e-telefone">Informe um telefone com DDD.</span>
+            <input class="input" type="tel" id="f-telefone" name="telefone" autocomplete="tel-national" inputmode="tel" placeholder="(11) 90000-0000" required maxlength="22" aria-describedby="e-telefone">
+            <span class="field-error" id="e-telefone">Falta algum número? Confira o DDD e o WhatsApp para a gente conseguir te chamar.</span>
           </div>
 
           <div class="field">
             <label for="f-email">E-mail <span class="opt">(opcional)</span></label>
             <input class="input" type="email" id="f-email" name="email" autocomplete="email" inputmode="email" maxlength="160" aria-describedby="e-email">
-            <span class="field-error" id="e-email">Confira o e-mail digitado.</span>
+            <span class="field-error" id="e-email">Esse e-mail parece incompleto. Confira ou deixe em branco.</span>
           </div>
         </div>
 
@@ -1252,7 +1298,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             <svg width="16" height="16" aria-hidden="true"><use href="#icon-arrow"/></svg>
           </button>
           <p class="form-status" id="leadStatus" role="alert" hidden></p>
+          <p class="form-eta"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Respondemos em até 2 horas no horário comercial.</p>
+          <button type="button" class="btn-text step-back">← Voltar</button>
           <p class="form-note">Ao enviar, você concorda com a nossa <a href="politica-de-privacidade.html" target="_blank" rel="noopener">Política de Privacidade</a>. Seus dados chegam direto à nossa equipe e abrimos o WhatsApp para agilizar o contato.</p>
+        </div>
         </div>
       </form>
 
@@ -1443,6 +1492,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-wa"/></svg>
 </a>
 
+<script src="/assets/form-ux.js"></script>
 <script>
 (function () {
   var WA_NUMBER = '5511911501690';
@@ -1574,13 +1624,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   var localHint = document.getElementById('h-local');
   var LOCAL_HINT_SEM_PLANTA = 'Sem problema! Nos diga o nome do empreendimento que buscamos a planta para você.';
 
-  function formatPhone(v) {
-    var d = v.replace(/\D/g, '').slice(0, 11);
-    if (d.length <= 2) return d.length ? '(' + d : '';
-    if (d.length <= 6) return '(' + d.slice(0, 2) + ') ' + d.slice(2);
-    if (d.length <= 10) return '(' + d.slice(0, 2) + ') ' + d.slice(2, 6) + '-' + d.slice(6);
-    return '(' + d.slice(0, 2) + ') ' + d.slice(2, 7) + '-' + d.slice(7);
-  }
+  var formatPhone = AlmeidaUX.formatPhone; // aceita +55, espaços e traços
   phone.addEventListener('input', function () { phone.value = formatPhone(phone.value); });
 
   function checked(name) {
@@ -1590,7 +1634,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
   var validators = {
     ambientes: function () { return checked('ambientes').length > 0; },
-    metragem: function () { var m = parseFloat(String(form.metragem.value).replace(',', '.')); return m >= 10 && m <= 2000; },
+    metragem: function () { var m = AlmeidaUX.parseArea(form.metragem.value); return m >= 10 && m <= 2000; },
     chaves: function () { return checked('chaves').length === 1; },
     planta: function () { return checked('planta').length === 1; },
     executivo: function () { return checked('executivo').length === 1; },
@@ -1616,11 +1660,32 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   // Campos de texto: valida ao sair; depois do primeiro erro, revalida enquanto digita
   ['metragem', 'nome', 'telefone', 'email'].forEach(function (name) {
     var input = document.getElementById(fieldOf[name]);
-    input.addEventListener('blur', function () { check(name); });
+    // Ao sair do campo: só avisa se algo foi digitado (campo vazio é cobrado ao continuar)
+    input.addEventListener('blur', function () { if (input.value.trim()) check(name); });
     input.addEventListener('input', function () {
       if (input.closest('.field').classList.contains('invalid')) check(name);
     });
   });
+
+
+  // Etapas: valida só os campos da etapa atual antes de avançar
+  var stepper = AlmeidaUX.steps(form, {
+    validate: function (stepEl) {
+      var bad = null;
+      if (stepEl.contains(form.metragem)) normalizeArea();
+      Object.keys(fieldOf).forEach(function (n) {
+        var el = document.getElementById(fieldOf[n]);
+        if (stepEl.contains(el) && !check(n) && !bad) bad = el;
+      });
+      return bad;
+    }
+  });
+  // Metragem: aceita 42, 42m, 42 m², 42,5 e mostra o número limpo ao sair do campo
+  function normalizeArea() {
+    var m = AlmeidaUX.parseArea(form.metragem.value);
+    if (isFinite(m) && validators.metragem()) form.metragem.value = AlmeidaUX.formatArea(m);
+  }
+  form.metragem.addEventListener('blur', normalizeArea);
 
   // "Apartamento completo" já inclui todos os ambientes: desmarca e trava os avulsos
   var completo = document.getElementById('f-amb-completo');
@@ -1694,6 +1759,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   var SUBMIT_TEXT = submitLabel.textContent;
   var statusBox = document.getElementById('leadStatus');
   var sending = false;
+  var stopStages = null;
   var SEND_TIMEOUT_MS = 15000;
   var ERROR_HTML = 'Não foi possível enviar agora. Verifique sua conexão e tente novamente, ou ' +
     '<a href="https://wa.me/' + WA_NUMBER + '" target="_blank" rel="noopener">fale conosco pelo WhatsApp</a>.';
@@ -1702,7 +1768,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     sending = on;
     submitBtn.disabled = on;
     submitBtn.setAttribute('aria-busy', on ? 'true' : 'false');
-    submitLabel.textContent = on ? 'Enviando solicitação…' : SUBMIT_TEXT;
+    if (stopStages) { stopStages(); stopStages = null; }
+    if (on) stopStages = AlmeidaUX.sending(submitLabel); // mostra o que está acontecendo
+    else submitLabel.textContent = SUBMIT_TEXT;
   }
   function showError() {
     statusBox.innerHTML = ERROR_HTML; // texto fixo, sem dados do visitante
@@ -1753,20 +1821,21 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     if (sending) return; // impede envio duplo (clique duplo, Enter repetido)
+    if (!stepper.isLast()) { stepper.next(); return; } // Enter numa etapa = Continuar
     clearError();
 
     var firstInvalid = null;
     Object.keys(fieldOf).forEach(function (name) {
       if (!check(name) && !firstInvalid) firstInvalid = document.getElementById(fieldOf[name]);
     });
-    if (firstInvalid) { firstInvalid.focus(); return; }
+    if (firstInvalid) { stepper.reveal(firstInvalid); firstInvalid.focus(); return; }
 
     var data = {
       nome: form.nome.value.trim(),
       telefone: form.telefone.value.trim(),
       email: form.email.value.trim(),
       ambientes: checked('ambientes').join(', '),
-      metragem: String(form.metragem.value).replace('.', ','),
+      metragem: AlmeidaUX.formatArea(AlmeidaUX.parseArea(form.metragem.value)),
       chaves: checked('chaves')[0],
       planta: checked('planta')[0],
       executivo: checked('executivo')[0],
@@ -1819,10 +1888,12 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     clearError();
     tracking.leadConverted = false; // um novo envio confirmado pode gerar nova conversão
     card.classList.remove('sent');
+    stepper.reset();
     completo.focus();
   });
 })();
 </script>
 
+<script>document.querySelectorAll('img[src*="/assets/projeto-"]').forEach(function(i){if(i.complete)i.classList.add("loaded");else i.addEventListener("load",function(){i.classList.add("loaded")},{once:true});});</script>
 </body>
 </html>

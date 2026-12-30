@@ -206,6 +206,18 @@ footer p { flex-basis: 100%; color: rgba(245,237,216,0.32); font-size: 0.78rem; 
 .links-404{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:12px;margin-top:28px;padding:0}
 .links-404 a{display:block;padding:16px 18px;border:1px solid rgba(59,31,14,.15);border-radius:8px;color:var(--brown-dark);text-decoration:none;font-weight:700;transition:border-color .25s,background .25s}
 .links-404 a:hover{border-color:var(--gold);background:rgba(200,132,26,.08)}
+
+/* Resposta imediata ao toque (regra do 0,1 s): todo botão afunda ao ser apertado */
+.btn, .btn-text, .float-wa, .choice label, .step-back { -webkit-tap-highlight-color: transparent; }
+.btn:active:not([disabled]) { transform: scale(0.97); transition-duration: 0.08s; }
+.btn-text:active { opacity: 0.6; transition-duration: 0.08s; }
+.float-wa:active, .float-wa.show:active { transform: scale(0.92); transition-duration: 0.08s; }
+.choice label:active { transform: scale(0.98); transition-duration: 0.08s; }
+/* Fotos: fundo no tom do site enquanto carregam, sem área em branco */
+img[src*="/assets/projeto-"] { background: linear-gradient(110deg, rgba(200,132,26,0.10) 30%, rgba(200,132,26,0.24) 50%, rgba(200,132,26,0.10) 70%) 0 0 / 300% 100%; animation: imgWait 1.6s linear infinite; }
+img[src*="/assets/projeto-"].loaded { animation: none; background: none; }
+@keyframes imgWait { to { background-position: -150% 0; } }
+@media (prefers-reduced-motion: reduce) { img[src*="/assets/projeto-"] { animation: none; } }
 </style>
 </head>
 <body>
@@ -299,5 +311,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   }, true);
 })();
 </script>
+<script>document.querySelectorAll('img[src*="/assets/projeto-"]').forEach(function(i){if(i.complete)i.classList.add("loaded");else i.addEventListener("load",function(){i.classList.add("loaded")},{once:true});});</script>
 </body>
 </html>
