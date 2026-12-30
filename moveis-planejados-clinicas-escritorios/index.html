@@ -572,7 +572,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         </div>
 
         <form id="leadFormB2B" novalidate>
-          <input type="text" name="_gotcha" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
           <div class="form-progress">
             <div class="form-progress-bar" aria-hidden="true"><span></span></div>
             <p class="form-progress-text" aria-live="polite">Passo <span class="fp-num">1</span> de 3 · <span class="fp-name">Sobre o espaço</span></p>
@@ -678,19 +677,19 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           </div>
 
           <div class="form-actions">
-            <button type="submit" class="btn btn-gold" id="leadSubmit"><span class="btn-label">Enviar solicitação</span> <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="13,6 19,12 13,18"/></svg></button>
+            <button type="submit" class="btn btn-gold" id="leadSubmit"><span class="btn-label">Enviar pelo WhatsApp</span> <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="13,6 19,12 13,18"/></svg></button>
             <p class="form-status" id="leadStatus" role="alert" hidden></p>
             <p class="form-eta"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Respondemos em até 2 horas no horário comercial.</p>
             <button type="button" class="btn-text step-back">← Voltar</button>
-            <p class="form-note">Ao enviar, você concorda com a nossa <a href="/politica-de-privacidade.html" target="_blank" rel="noopener">Política de Privacidade</a>. Seus dados chegam direto à nossa equipe e abrimos o WhatsApp para agilizar o contato.</p>
+            <p class="form-note">Ao tocar em enviar, abrimos o WhatsApp com a sua mensagem pronta para a nossa equipe. Ao enviar, você concorda com a nossa <a href="/politica-de-privacidade.html" target="_blank" rel="noopener">Política de Privacidade</a>.</p>
           </div>
           </div>
         </form>
 
         <div class="orc-success" role="status" aria-live="polite">
           <div class="success-mark"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="5,12.5 10,17.5 19,7"/></svg></div>
-          <div class="orc-success-title">Solicitação enviada</div>
-          <p>Recebemos os dados do seu espaço e nossa equipe vai entrar em contato. <span id="successWaMsg">Também abrimos o WhatsApp com a sua mensagem pronta, caso prefira conversar por lá agora.</span></p>
+          <div class="orc-success-title">Falta só um toque</div>
+          <p><span id="successWaMsg">Abrimos o WhatsApp com os seus dados. É só tocar em enviar para a mensagem chegar à nossa equipe.</span></p>
           <p>Respondemos em até 2 horas no horário comercial.</p>
           <div class="success-actions">
             <a href="https://wa.me/5511911501690" target="_blank" rel="noopener" class="btn btn-dark" id="successWa" data-wa-location="pos_formulario"><span id="successWaLabel">Abrir WhatsApp novamente</span></a>
@@ -792,11 +791,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 <script src="/assets/form-ux.js"></script>
 <script>
-/* Formulário B2B: mesmo envio (Formspree) e mesma conversão (lead_confirmado)
+/* Formulário B2B: o pedido vai direto para o WhatsApp, como no formulário
    do formulário da página inicial, com perguntas para empresas. */
 (function () {
   var WA_NUMBER = '5511911501690';
-  var LEAD_ENDPOINT = 'https://formspree.io/f/xyezrabr';
   var form = document.getElementById('leadFormB2B');
   if (!form) return;
   var card = document.getElementById('orcCard');
@@ -905,28 +903,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   function showError(url) { statusBox.innerHTML = waFallbackHtml(url); statusBox.hidden = false; }
   function clearError() { statusBox.textContent = ''; statusBox.hidden = true; }
 
-  function send(d) {
-    var p = new FormData();
-    p.append('Origem', 'Página clínicas e escritórios (B2B)');
-    p.append('Nome', d.nome); p.append('Empresa', d.empresa || '—');
-    p.append('Telefone', d.telefone); p.append('E-mail', d.email || '—');
-    p.append('Tipo de negócio', d.tipo); p.append('Precisa de', d.ambientes);
-    p.append('Metragem do espaço', d.metragem + ' m²'); p.append('Prazo', d.prazo);
-    p.append('Projeto executivo', d.executivo); p.append('Bairro/cidade', d.local || '—');
-    p.append('_subject', '[B2B] Novo pedido de orçamento: ' + d.nome + (d.empresa ? ' – ' + d.empresa : '') + ' (' + d.tipo + ')');
-    if (d.email) p.append('_replyto', d.email);
-    p.append('_gotcha', form._gotcha.value);
-    var ctrl = ('AbortController' in window) ? new AbortController() : null;
-    var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 15000) : null;
-    return fetch(LEAD_ENDPOINT, { method: 'POST', headers: { 'Accept': 'application/json' }, body: p, signal: ctrl ? ctrl.signal : undefined })
-      .then(function (res) {
-        return res.json().catch(function () { return {}; }).then(function (j) {
-          if (timer) clearTimeout(timer);
-          if (!res.ok || j.ok !== true) throw new Error('Formspree recusou o envio (HTTP ' + res.status + ')');
-        });
-      }, function (err) { if (timer) clearTimeout(timer); throw err; });
-  }
-
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     if (sending) return;
@@ -941,26 +917,19 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       prazo: checked('prazo')[0], executivo: checked('executivo')[0], local: form.local.value.trim()
     };
     var url = 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(buildMessage(d));
-    setSending(true);
-    send(d).then(function () {
-      // Só registra a conversão depois que o Formspree confirmou o envio
-      window.__almeidaLeadConverted = true;
-      window.dataLayer.push({ event: 'lead_confirmado', transaction_id: newId('lead'), form_name: 'solicitar_orcamento_b2b' });
-      setSending(false);
-      document.getElementById('successWa').href = url;
-      card.classList.add('sent');
-      card.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      var win = window.open(url, '_blank');
-      if (win) win.opener = null;
-      document.getElementById('successWaMsg').textContent = win
-        ? 'Também abrimos o WhatsApp com a sua mensagem pronta, caso prefira conversar por lá agora.'
-        : 'Se quiser agilizar, toque em “Abrir WhatsApp” para enviar a mensagem pronta.';
-      document.getElementById('successWaLabel').textContent = win ? 'Abrir WhatsApp novamente' : 'Abrir WhatsApp';
-    }).catch(function (err) {
-      if (window.console) console.warn('[orçamento B2B] envio não confirmado:', err && err.message);
-      setSending(false);
-      showError(url);
-    });
+    // O pedido vai direto para o WhatsApp da Almeida, com a mensagem pronta.
+    // Abrir por script não gera evento de clique: o contato é contado aqui, uma vez.
+    window.__almeidaLeadConverted = true; // cliques seguintes no WhatsApp viram whatsapp_click_extra (só GA4)
+    window.dataLayer.push({ event: 'whatsapp_contato', transaction_id: newId('wa'), link_url: 'https://wa.me/' + WA_NUMBER, link_location: 'formulario_b2b' });
+    var win = window.open(url, '_blank');
+    if (win) win.opener = null;
+    document.getElementById('successWa').href = url;
+    document.getElementById('successWaMsg').textContent = win
+      ? 'Abrimos o WhatsApp com os seus dados. É só tocar em enviar para a mensagem chegar à nossa equipe.'
+      : 'Toque no botão abaixo para abrir o WhatsApp com os seus dados e enviar a mensagem para a nossa equipe.';
+    document.getElementById('successWaLabel').textContent = win ? 'Abrir WhatsApp novamente' : 'Enviar pelo WhatsApp';
+    card.classList.add('sent');
+    card.scrollIntoView({ behavior: 'smooth', block: 'center' });
   });
 
   document.getElementById('leadReset').addEventListener('click', function () {
