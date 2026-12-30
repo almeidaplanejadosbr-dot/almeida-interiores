@@ -985,6 +985,53 @@ img[src*="/assets/projeto-"] { background: linear-gradient(110deg, rgba(200,132,
 img[src*="/assets/projeto-"].loaded { animation: none; background: none; }
 @keyframes imgWait { to { background-position: -150% 0; } }
 @media (prefers-reduced-motion: reduce) { img[src*="/assets/projeto-"] { animation: none; } }
+
+/* ============================================================
+   VIDRO (estilo Liquid Glass): só no que flutua
+   barra superior, botão de WhatsApp e etiqueta sobre foto.
+   Nunca vidro sobre vidro; preço, prazo, garantia e formulário
+   ficam em fundo sólido. Sem suporte a desfoque: fundo quase opaco.
+   ============================================================ */
+.float-wa {
+  background: rgba(37, 211, 102, 0.82);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  backdrop-filter: blur(18px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6), 0 8px 32px rgba(0, 0, 0, 0.22);
+}
+#navbar {
+  top: 10px; left: 12px; right: 12px; width: auto; max-width: 1240px; margin: 0 auto;
+  border-radius: 24px;
+  background: rgba(42, 21, 8, 0.78);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  backdrop-filter: blur(18px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 8px 32px rgba(0, 0, 0, 0.18);
+}
+#navbar.scrolled { background: rgba(42, 21, 8, 0.8); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 10px 34px rgba(0, 0, 0, 0.26); }
+/* o menu do celular faz parte do mesmo vidro da barra (sem vidro sobre vidro) */
+#navbar .mobile-menu { background: transparent; }
+.qs-badge {
+  right: auto; left: 16px; bottom: 16px;
+  border-radius: 999px; padding: 12px 20px;
+  color: #FAF5EC;
+  background: rgba(42, 21, 8, 0.6);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  backdrop-filter: blur(18px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 8px 32px rgba(0, 0, 0, 0.18);
+}
+@media (max-width: 640px) { #navbar { border-radius: 20px; } }
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  #navbar { background: rgba(42, 21, 8, 0.97); }
+  .qs-badge { background: rgba(42, 21, 8, 0.94); }
+  .float-wa { background: #25D366; }
+}
+@media (prefers-reduced-transparency: reduce) {
+  #navbar { background: rgba(42, 21, 8, 0.97); }
+  .qs-badge { background: rgba(42, 21, 8, 0.94); }
+  .float-wa { background: #25D366; }
+}
 </style>
 <script>document.documentElement.classList.add('js');</script>
 </head>
