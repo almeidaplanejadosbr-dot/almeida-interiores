@@ -3,7 +3,8 @@
    - formatPhone: aceita o WhatsApp digitado de qualquer jeito (com +55, espaço, traço)
    - parseArea:   aceita a metragem como 42, 42m, 42 m², 42,5 ou 1.200
    - steps:       divide o formulário em etapas com barra de progresso
-   - sending:     mostra o que está acontecendo durante o envio */
+   - sending:     mostra o que está acontecendo durante o envio
+   - sendLead:    envia o pedido por e-mail (Web3Forms) */
 (function () {
   'use strict';
 
@@ -98,5 +99,30 @@
     return function stop() { clearInterval(t); };
   }
 
-  window.AlmeidaUX = { formatPhone: formatPhone, parseArea: parseArea, formatArea: formatArea, steps: steps, sending: sending };
+  /* Envio do pedido por e-mail (Web3Forms). A chave de acesso é pública por natureza:
+     ela só permite enviar para o e-mail cadastrado na conta da Almeida. */
+  var WEB3FORMS_KEY = '94f1f355-c2f8-4253-9d91-f3bd77c7cd89';
+  function sendLead(fields, botcheck) {
+    // FormData = requisição "simples": sem pré-verificação de CORS, uma ida e volta só
+    var body = new FormData();
+    body.append('access_key', WEB3FORMS_KEY);
+    body.append('from_name', 'Site Almeida Interiores');
+    if (botcheck) body.append('botcheck', 'on'); // campo anti-spam marcado = robô
+    Object.keys(fields).forEach(function (k) { if (fields[k] !== undefined && fields[k] !== '') body.append(k, fields[k]); });
+    var ctrl = ('AbortController' in window) ? new AbortController() : null;
+    var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 6000) : null;
+    return fetch('https://api.web3forms.com/submit', {
+      method: 'POST',
+      headers: { 'Accept': 'application/json' },
+      body: body,
+      signal: ctrl ? ctrl.signal : undefined
+    }).then(function (res) {
+      return res.json().catch(function () { return {}; }).then(function (j) {
+        if (timer) clearTimeout(timer);
+        if (!res.ok || j.success !== true) throw new Error('Web3Forms recusou o envio (HTTP ' + res.status + (j.message ? ': ' + j.message : '') + ')');
+      });
+    }, function (err) { if (timer) clearTimeout(timer); throw err; });
+  }
+
+  window.AlmeidaUX = { formatPhone: formatPhone, parseArea: parseArea, formatArea: formatArea, steps: steps, sending: sending, sendLead: sendLead };
 })();
