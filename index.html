@@ -968,6 +968,7 @@ footer p { color:rgba(245,237,216,0.32); font-size:0.78rem; }
 @keyframes stepIn { from { opacity: 0; transform: translateX(14px); } to { opacity: 1; transform: none; } }
 .form-actions .step-back { display: none; }
 .stepped .form-actions .step-back { display: inline-flex; margin-top: 14px; }
+.form-status .form-status-wa { display: flex; width: 100%; margin-top: 12px; text-decoration: none; color: #FAF5EC; }
 .form-eta { display: flex; align-items: center; gap: 8px; margin-top: 14px; font-size: 0.86rem; color: var(--brown); font-weight: 600; }
 .form-eta svg { color: var(--gold); flex-shrink: 0; }
 @media (prefers-reduced-motion: reduce) { .form-step.active { animation: none; } .form-progress-bar span { transition: none; } }
@@ -1772,8 +1773,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     if (on) stopStages = AlmeidaUX.sending(submitLabel); // mostra o que está acontecendo
     else submitLabel.textContent = SUBMIT_TEXT;
   }
-  function showError() {
-    statusBox.innerHTML = ERROR_HTML; // texto fixo, sem dados do visitante
+  function waFallbackHtml(url) {
+    return 'Não conseguimos registrar seu pedido pelo site agora. Para não perder seus dados, envie pelo WhatsApp: a mensagem já vai preenchida.' +
+      '<a class="btn btn-dark form-status-wa" href="' + url.replace(/"/g, '&quot;') + '" target="_blank" rel="noopener" data-wa-location="erro_formulario">Enviar pelo WhatsApp</a>';
+  }
+  function showError(url) {
+    // Sem confirmação do envio: oferece o mesmo pedido pelo WhatsApp (o link leva só os dados que a pessoa digitou)
+    if (url) statusBox.innerHTML = waFallbackHtml(url); else statusBox.innerHTML = ERROR_HTML;
     statusBox.hidden = false;
   }
   function clearError() {
@@ -1871,7 +1877,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       // Falha, recusa ou tempo esgotado: NENHUMA conversão.
       if (window.console) console.warn('[orçamento] envio não confirmado:', err && err.message);
       setSending(false);
-      showError();
+      showError(url);
     });
   });
 
